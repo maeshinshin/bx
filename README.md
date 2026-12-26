@@ -75,7 +75,7 @@ sudo install bx /usr/local/bin/
 To pin a specific version, replace `latest` with the version tag (without the leading `v`):
 
 ```sh
-VERSION=1.1.0
+VERSION=
 curl -L -o bx.tar.gz "https://github.com/maeshinshin/bx/releases/download/v${VERSION}/bx_${VERSION}_linux_amd64.tar.gz"
 tar -xzf bx.tar.gz
 sudo install bx /usr/local/bin/
