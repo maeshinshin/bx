@@ -16,6 +16,7 @@ limitations under the License.
 package cmd
 
 import (
+	"fmt"
 	"os"
 
 	"github.com/spf13/cobra"
@@ -37,6 +38,14 @@ Examples:
 
   # Decode every value in the data field of a Secret YAML
   bx decode -k -f secret.yaml`,
+}
+
+func printResult(value string) {
+	if noNewlineFlag {
+		fmt.Print(value)
+		return
+	}
+	fmt.Println(value)
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.

@@ -120,6 +120,22 @@ func TestDecodeCmd(t *testing.T) {
 			args:        []string{"decode", "-u", "a-b_"},
 			expectedOut: "k\xE6\xFF\n",
 		},
+		{
+			name:        "15. Decode without a trailing newline",
+			args:        []string{"decode", "--no-newline", "aG9nZQ=="},
+			expectedOut: "hoge",
+		},
+		{
+			name:        "16. Decode with -n preserves newlines in the payload",
+			args:        []string{"decode", "-n", "aG9nZQo="},
+			expectedOut: "hoge\n",
+		},
+		{
+			name:        "17. Decode with -k keeps YAML output formatting even with -n",
+			args:        []string{"decode", "-k", "-n", "data:\n  title: aG9nZQ==\n"},
+			useK8sFlag:  true,
+			expectedOut: "title: hoge\n",
+		},
 	}
 
 	for _, tt := range tests {
@@ -127,6 +143,7 @@ func TestDecodeCmd(t *testing.T) {
 			fileFlag = ""
 			k8sFlag = false
 			urlFlag = false
+			noNewlineFlag = false
 			testArgs := tt.args
 
 			// Prepare a file path arg for k8sFromFile scenarios.

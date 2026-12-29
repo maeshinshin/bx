@@ -95,12 +95,24 @@ func TestEncodeCmd(t *testing.T) {
 			args:        []string{"encode", "-u", "hoge"},
 			expectedOut: "aG9nZQ==\n",
 		},
+		{
+			name:        "12. Encode without a trailing newline",
+			args:        []string{"encode", "--no-newline", "hoge"},
+			expectedOut: "aG9nZQ==",
+		},
+		{
+			name:        "13. URL-safe encode from stdin with -n",
+			args:        []string{"encode", "-u", "-n"},
+			stdin:       ">>?",
+			expectedOut: "Pj4_",
+		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			fileFlag = ""
 			urlFlag = false
+			noNewlineFlag = false
 			testArgs := tt.args
 
 			if tt.fileContent != "" {

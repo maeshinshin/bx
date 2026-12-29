@@ -15,6 +15,7 @@ import (
 var fileFlag string
 var k8sFlag bool
 var urlFlag bool
+var noNewlineFlag bool
 
 var decodeCmd = &cobra.Command{
 	Use:     "decode [base64_string]",
@@ -94,7 +95,7 @@ instead of '+' and '/').`,
 			return fmt.Errorf("failed to decode base64 string: %w", err)
 		}
 
-		fmt.Println(string(decoded))
+		printResult(string(decoded))
 		return nil
 	},
 }
@@ -104,4 +105,5 @@ func init() {
 	decodeCmd.Flags().StringVarP(&fileFlag, "file", "f", "", "specify the file to read from")
 	decodeCmd.Flags().BoolVarP(&k8sFlag, "k8s", "k", false, "extract and decode data fields from Kubernetes Secret YAML")
 	decodeCmd.Flags().BoolVarP(&urlFlag, "url", "u", false, "use URL-safe Base64 alphabet")
+	decodeCmd.Flags().BoolVarP(&noNewlineFlag, "no-newline", "n", false, "omit the trailing newline (ignored with --k8s)")
 }

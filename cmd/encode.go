@@ -65,7 +65,7 @@ instead of '+' and '/').`,
 			enc = base64.URLEncoding
 		}
 		encoded := enc.EncodeToString(inputBytes)
-		fmt.Println(encoded)
+		printResult(encoded)
 		return nil
 	},
 }
@@ -74,4 +74,5 @@ func init() {
 	rootCmd.AddCommand(encodeCmd)
 	encodeCmd.Flags().StringVarP(&fileFlag, "file", "f", "", "specify the file to read from")
 	encodeCmd.Flags().BoolVarP(&urlFlag, "url", "u", false, "use URL-safe Base64 alphabet")
+	encodeCmd.Flags().BoolVarP(&noNewlineFlag, "no-newline", "n", false, "omit the trailing newline")
 }

@@ -237,6 +237,7 @@ $ kubectl get secret my-secret -o yaml | bx decode -k
 | `-f`, `--file` | `encode`, `decode` | Read input from a file instead of an argument or stdin                                                   |
 | `-k`, `--k8s`  | `decode`           | Treat input as a Kubernetes Secret YAML and decode every value in the `data` and `stringData` fields     |
 | `-u`, `--url`  | `encode`, `decode` | Use the URL-safe Base64 alphabet (`-_`) instead of the standard alphabet (`+/`)                          |
+| `-n`, `--no-newline` | `encode`, `decode` | Omit the trailing newline added by bx. Ignored by `decode -k`. |
 | `-h`, `--help` | all                | Show help for a command                                                                                  |
 
 Exit codes:
